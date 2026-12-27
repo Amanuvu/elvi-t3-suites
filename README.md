@@ -3,6 +3,9 @@
 一套面向 **T3 Code (Windows)** 的模块化伴生 MCP 套件与消息桥接工程。  
 全部基于 T3 Code 官方公开能力（HTTP/stdio MCP Server、`T3Bridge` 事件投递与 `AGENTS.md` 工作区规则）构建，**无需魔改 T3 Code 本体**，可独立运行于多角色/单角色场景。
 
+> **用 AI / Agent 自动安装？**  
+> 直接把仓库链接发给你的 Coding Agent，让它按 [docs/AI_INSTALL.md](docs/AI_INSTALL.md) 的步骤逐项预检、向你确认必填参数并完成构建与验收。
+
 > **开源致谢与边界说明**  
 > 部分交互机制、记忆压缩思路与防提示注入理念受到 Alife 生态启发，本项目为面向 T3 Code 的独立 C#/.NET 重写实现，运行时**不依赖** Alife 客户端。仓库不包含任何私人记忆、聊天记录、人脸数据、抓拍图像、API 密钥、预编译二进制或受版权限制的第三方模型（Live2D / VITS / YuNet / SFace / bge-m3 / 表情包）。
 
