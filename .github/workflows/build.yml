@@ -3,8 +3,12 @@ name: Build and Self-Test
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -16,12 +20,40 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Restore
         run: dotnet restore Elvi.Suites.sln
-      - name: Build
+      - name: Build (Release)
         run: dotnet build Elvi.Suites.sln -c Release --no-restore
-      - name: Self-test core suites
+      - name: Self-test suites
         shell: pwsh
         run: |
-          dotnet run --project Suites/QQSuite/Elvi.QQSuite.csproj -c Release --no-build -- --self-test
-          dotnet run --project Suites/T3Bridge/Elvi.T3Bridge.csproj -c Release --no-build -- --self-test
-          dotnet run --project Suites/EventSuite/Elvi.EventSuite.csproj -c Release --no-build -- --self-test
-          dotnet run --project Suites/WeatherSuite/Elvi.WeatherSuite.csproj -c Release --no-build -- --self-test
+          $suites = @('QQSuite', 'T3Bridge', 'EventSuite', 'WeatherSuite', 'BlackBoxSuite', 'SpeechSuite', 'PetSuite', 'VisionSuite', 'CamSuite')
+          foreach ($s in $suites) {
+            Write-Host "=== Self-test $s ==="
+            dotnet run --project "Suites/$s/Elvi.$s.csproj" -c Release --no-build -- --self-test
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish win-x64 release bundles
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          $suites = @('QQSuite', 'T3Bridge', 'EventSuite', 'WeatherSuite', 'BlackBoxSuite', 'SpeechSuite', 'PetSuite', 'VisionSuite', 'CamSuite')
+          foreach ($s in $suites) {
+            $out = "dist/$s"
+            dotnet publish "Suites/$s/Elvi.$s.csproj" -c Release -r win-x64 --self-contained false -o $out --nologo
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Compress-Archive -Path dist/* -DestinationPath "elvi-t3-suites-${env:GITHUB_REF_NAME}-win-x64.zip" -Force
+      - name: Upload GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: elvi-t3-suites-*-win-x64.zip
+          generate_release_notes: true

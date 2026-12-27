@@ -18,8 +18,8 @@ public static class BlackBoxSignalRegistry
     {
         public string Name = "";
         public SignalKind Kind = SignalKind.Number;
-        public Func<double> NumberGetter;
-        public Func<string> TextGetter;
+        public Func<double>? NumberGetter;
+        public Func<string>? TextGetter;
         public string Description = "";
         public string Owner = "";
     }
@@ -42,7 +42,7 @@ public static class BlackBoxSignalRegistry
     }
 
     private static bool Register(string name, SignalKind kind,
-        Func<double> numberGetter, Func<string> textGetter,
+        Func<double>? numberGetter, Func<string>? textGetter,
         string description, string owner)
     {
         if (string.IsNullOrWhiteSpace(name)) return false;
@@ -86,9 +86,9 @@ public static class BlackBoxSignalRegistry
     /// <summary>查找一个外部信号</summary>
     public static bool TryGet(string name, out Entry entry)
     {
-        entry = null;
+        entry = null!;
         if (string.IsNullOrWhiteSpace(name)) return false;
-        lock (_lock) return _entries.TryGetValue(name.Trim(), out entry);
+        lock (_lock) return _entries.TryGetValue(name.Trim(), out entry!);
     }
 
     /// <summary>列出全部已注册的外部信号</summary>

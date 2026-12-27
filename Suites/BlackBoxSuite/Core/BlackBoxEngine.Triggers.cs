@@ -1124,7 +1124,7 @@ public partial class BlackBoxEngine
 
         if (entry.Kind == BlackBoxSignalRegistry.SignalKind.Text)
         {
-            string text = null;
+            string? text = null;
             try { if (entry.TextGetter != null) text = entry.TextGetter(); }
             catch { text = null; }
 

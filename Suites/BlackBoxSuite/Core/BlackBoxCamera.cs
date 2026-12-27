@@ -527,10 +527,10 @@ public sealed class BlackBoxCameraMonitor : IDisposable
         }
     }
 
-    private void ProcessFaces(Mat faces)
+    private void ProcessFaces(Mat? faces)
     {
         int rows = faces == null ? 0 : faces.Rows;
-        if (rows <= 0)
+        if (faces == null || rows <= 0)
         {
             _faceCount = 0;
             _hasFace = false;

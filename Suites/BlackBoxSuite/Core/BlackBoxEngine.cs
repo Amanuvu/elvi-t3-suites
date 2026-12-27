@@ -41,7 +41,9 @@ public partial class BlackBoxEngine : IDisposable
 
     public static event Action<string, string, BlackBoxNotificationType>? OnActiveNotificationTyped;
     public static event Action<string, string>? OnActiveNotification; // 保留兼容 (prompt, dispatchMode)
+#pragma warning disable CS0067
     public static event Action<string>? OnGlobalDeviceNotification;
+#pragma warning restore CS0067
 
     private readonly ConcurrentQueue<(string Prompt, BlackBoxNotificationType Type)> _deferredFullscreenPrompts = new();
     private string _lastLateNightNotifyDate = string.Empty;

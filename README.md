@@ -100,3 +100,4 @@ dotnet build .\Elvi.Suites.sln -c Release
 - **默认安全**：`BlackBoxSuite` 摄像头在座检测默认关闭（`EnableCameraSense = false`）；`QQSuite` 自动回复默认关闭；`EventSuite` 周期主动唤醒默认关闭；敏感 Token 默认自动脱敏。
 - **高权限提示**：`BlackBoxSuite`、`VisionSuite`、`CamSuite` 具备屏幕/窗口/剪贴板/摄像头读取能力，请仅在你完全信任的本机环境中显式启用，勿将 `Storage/`、`Temp/` 或任何真实 `config.json` 上传至公开仓库。
 - **License**：MIT License（见 [LICENSE](LICENSE)）。上游开源模型与组件遵循各自许可证。
+- **参与贡献**：见 [CONTRIBUTING.md](CONTRIBUTING.md)；单套件增量构建与发布可使用 `Scripts/deploy-suite.ps1 -Name <Suite>`（支持通过 `-TargetLiveDir` 发布到独立的运行目录，实现单源开发）。
