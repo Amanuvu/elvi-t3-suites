@@ -1,0 +1,70 @@
+{
+  "mcpServers": {
+    "elvi-qq-suite": {
+      "enabled": true,
+      "transport": {
+        "type": "http",
+        "url": "http://127.0.0.1:18767/mcp",
+        "headers": []
+      }
+    },
+    "elvi-weather-suite": {
+      "enabled": true,
+      "transport": {
+        "type": "http",
+        "url": "http://127.0.0.1:18771/mcp",
+        "headers": []
+      }
+    },
+    "elvi-event-suite": {
+      "enabled": true,
+      "transport": {
+        "type": "http",
+        "url": "http://127.0.0.1:18772/mcp",
+        "headers": []
+      }
+    },
+    "elvi-blackbox-suite": {
+      "enabled": false,
+      "transport": {
+        "type": "http",
+        "url": "http://127.0.0.1:18773/mcp",
+        "headers": []
+      }
+    },
+    "elvi-speech-suite": {
+      "enabled": false,
+      "transport": {
+        "type": "http",
+        "url": "http://127.0.0.1:18774/mcp",
+        "headers": []
+      }
+    },
+    "elvi-pet-suite": {
+      "enabled": false,
+      "transport": {
+        "type": "http",
+        "url": "http://127.0.0.1:18775/mcp",
+        "headers": []
+      }
+    },
+    "elvi-vision-suite": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "C:\\path\\to\\elvi-t3-suites\\Live\\VisionSuite\\Elvi.VisionSuite.exe",
+        "args": ["--stdio"],
+        "env": []
+      }
+    },
+    "elvi-cam-suite": {
+      "enabled": false,
+      "transport": {
+        "type": "stdio",
+        "command": "C:\\path\\to\\elvi-t3-suites\\Live\\CamSuite\\Elvi.CamSuite.exe",
+        "args": ["--stdio"],
+        "env": []
+      }
+    }
+  }
+}

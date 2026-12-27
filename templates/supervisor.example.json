@@ -1,0 +1,12 @@
+{
+  "HostProcessName": "T3 Code (Beta)",
+  "Suites": [
+    { "LiveDir": "QQSuite",       "Exe": "Elvi.QQSuite.exe",       "Port": 18767, "Enabled": true },
+    { "LiveDir": "WeatherSuite",  "Exe": "Elvi.WeatherSuite.exe",  "Port": 18771, "Enabled": true },
+    { "LiveDir": "EventSuite",    "Exe": "Elvi.EventSuite.exe",    "Port": 18772, "Enabled": true },
+    { "LiveDir": "BlackBoxSuite", "Exe": "Elvi.BlackBoxSuite.exe", "Port": 18773, "Enabled": false },
+    { "LiveDir": "SpeechSuite",   "Exe": "Elvi.SpeechSuite.exe",   "Port": 18774, "Enabled": false },
+    { "LiveDir": "PetSuite",      "Exe": "Elvi.PetSuite.exe",      "Port": 18775, "Enabled": false },
+    { "LiveDir": "T3Bridge",      "Exe": "Elvi.T3Bridge.exe",      "Port": 18776, "Enabled": true }
+  ]
+}

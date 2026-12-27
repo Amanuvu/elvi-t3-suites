@@ -1,0 +1,49 @@
+# Build outputs
+**/bin/
+**/obj/
+Live/
+*.user
+*.suo
+*.pdb
+
+# Local runtime & private data (NEVER commit)
+Runtime/
+Storage/
+Temp/
+Logs/
+Backups/
+*.log
+*.bak*
+*.sqlite
+*.db
+*.onnx
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.exe
+*.dll
+
+# Real local configs & secrets
+**/config.json
+**/settings.json
+**/auth_token.txt
+**/qq-session-*.json
+**/*credentials*.json
+**/.env
+*.key
+*.pem
+elvi.role
+
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Third-party Live2D runtime scripts (user-provided due to redistribution license)
+Suites/PetSuite/Resources/Live2DDeskPet/lib/
